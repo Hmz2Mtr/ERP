@@ -1,0 +1,24 @@
+# Odoo
+*.pyc
+*.pyo
+__pycache__/
+*.log
+*.pot
+*.mo
+.idea/
+.vscode/
+
+# Docker
+.env
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Archives
+*.zip
+*.tar.gz
+
+# Database
+*.sql
+*.db

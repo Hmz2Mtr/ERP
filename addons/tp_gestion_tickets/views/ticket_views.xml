@@ -1,0 +1,110 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Action -->
+    <record id="action_tp_projet_etudiant" model="ir.actions.act_window">
+        <field name="name">Projets Étudiants</field>
+        <field name="res_model">tp.projet.etudiant</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <!-- Menu principal -->
+    <menuitem id="menu_tp_projet_root" name="Projets Étudiants" sequence="10"/>
+
+    <!-- Sous-menu -->
+    <menuitem id="menu_tp_projets"
+              name="Suivi des Projets"
+              parent="menu_tp_projet_root"
+              action="action_tp_projet_etudiant"
+              sequence="10"/>
+
+    <!-- Vue liste -->
+    <record id="view_tp_projet_etudiant_tree" model="ir.ui.view">
+        <field name="name">tp.projet.etudiant.tree</field>
+        <field name="model">tp.projet.etudiant</field>
+        <field name="arch" type="xml">
+            <tree decoration-danger="priorite=='urgente'" 
+                  decoration-warning="priorite=='haute'"
+                  decoration-success="statut=='termine' or statut=='soutenu'">
+                <field name="name"/>
+                <field name="categorie"/>
+                <field name="priorite"/>
+                <field name="assigne_a"/>
+                <field name="statut"/>
+                <field name="date_creation"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Vue formulaire -->
+    <record id="view_tp_projet_etudiant_form" model="ir.ui.view">
+        <field name="name">tp.projet.etudiant.form</field>
+        <field name="model">tp.projet.etudiant</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="categorie"/>
+                            <field name="priorite"/>
+                        </group>
+                        <group>
+                            <field name="assigne_a"/>
+                            <field name="statut"/>
+                            <field name="date_creation" readonly="1"/>
+                            <field name="date_resolution"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="description" placeholder="Décrivez les objectifs, technologies et livrables du projet..."/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Vue Kanban -->
+    <record id="view_tp_projet_etudiant_kanban" model="ir.ui.view">
+        <field name="name">tp.projet.etudiant.kanban</field>
+        <field name="model">tp.projet.etudiant</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="statut">
+                <field name="name"/>
+                <field name="priorite"/>
+                <field name="categorie"/>
+                <field name="assigne_a"/>
+                <field name="statut"/>
+                <templates>
+                    <t t-name="kanban-box">
+                        <div class="oe_kanban_card oe_kanban_global_click">
+                            <div class="oe_kanban_content">
+                                <div class="o_kanban_record_title">
+                                    <strong><field name="name"/></strong>
+                                </div>
+                                <div class="o_kanban_record_body">
+                                    <field name="categorie"/>
+                                    <span t-if="record.priorite.raw_value == 'urgente'" class="badge badge-danger">Critique</span>
+                                    <span t-if="record.priorite.raw_value == 'haute'" class="badge badge-warning">Élevée</span>
+                                </div>
+                                <div class="o_kanban_record_bottom">
+                                    <div class="oe_kanban_bottom_left">
+                                        <field name="assigne_a"/>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <!-- Update action to include kanban view -->
+    <record id="action_tp_projet_etudiant" model="ir.actions.act_window">
+        <field name="name">Projets Étudiants</field>
+        <field name="res_model">tp.projet.etudiant</field>
+        <field name="view_mode">kanban,tree,form</field>
+    </record>
+
+</odoo>

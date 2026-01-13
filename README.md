@@ -1,15 +1,15 @@
-# TP - Gestion des Tickets
+# TP - Gestion des Projets
 
-Module Odoo 17.0 pour la gestion des tickets de support.
+Module Odoo 17.0 pour la gestion des projets étudiants.
 
 ## 📋 Description
 
-Ce module permet de gérer un système de tickets/issues avec :
+Ce module permet de gérer un système de projets étudiants avec :
 
-- **Catégories** : Bug, Amélioration, Question, Support Technique
-- **Priorités** : Basse, Normale, Haute, Urgente
-- **Statuts** : Nouveau, En Cours, Résolu, Fermé
-- **Suivi** : Date de création, assignation, résolution
+- **Catégories** : Mini-Projet, PFE (Projet de Fin d'Études), Stage, Projet de Recherche
+- **Priorités** : Faible, Moyenne, Élevée, Critique
+- **Statuts** : Proposé, En Développement, En Test, Terminé, Soutenu
+- **Suivi** : Date de début, assignation d'équipe, date de fin
 
 ## 🚀 Installation
 
@@ -30,13 +30,13 @@ docker-compose up -d
 3. **Accéder à Odoo** : http://localhost:8070
 
 4. **Créer la base de données** :
-   - Nom : `ticket_db`
+   - Nom : `projet_db`
    - Email : `admin@example.com`
    - Mot de passe : `admin`
 
 5. **Installer le module** :
    - Aller dans Applications
-   - Rechercher "TP - Gestion des Tickets"
+   - Rechercher "TP - Gestion des Projets"
    - Cliquer sur "Installer"
 
 ## 📊 Vues Disponibles
@@ -55,23 +55,23 @@ docker-compose up -d
 docker-compose down
 
 # Voir les logs
-docker logs ticket_app
+docker logs projet_app
 
 # Redémarrer
-docker restart ticket_app
+docker restart projet_app
 ```
 
 ## 📁 Structure du Module
 
 ```
-tp_gestion_tickets/
+tp_gestion_projets/
 ├── __init__.py
 ├── __manifest__.py
 ├── models/
 │   ├── __init__.py
-│   └── ticket.py
+│   └── projet.py
 ├── views/
-│   └── ticket_views.xml
+│   └── projet_views.xml
 └── security/
     └── ir.model.access.csv
 ```
